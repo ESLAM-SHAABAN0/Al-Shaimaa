@@ -33,11 +33,11 @@
             margin: 0;
             padding: 0;
             background: linear-gradient(45deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);
-            background-attachment: fixed; /* تثبيت الخلفية */
+            background-attachment: fixed;
             min-height: 100vh;
             color: var(--dark);
             overflow-x: hidden;
-            padding-bottom: 80px; /* مسافة للبار السفلي في الموبايل */
+            padding-bottom: 80px;
         }
 
         /* --- شاشة الدخول الاحترافية --- */
@@ -53,7 +53,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            transition: opacity 0.5s ease;
+            transition: opacity 0.8s ease;
         }
 
         .login-card {
@@ -66,6 +66,21 @@
             max-width: 90%;
             width: 400px;
             animation: float 6s ease-in-out infinite;
+        }
+
+        /* أنيميشن الاهتزاز عند الخطأ */
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            50% { transform: translateX(10px); }
+            75% { transform: translateX(-10px); }
+            100% { transform: translateX(0); }
+        }
+        
+        .shake-element {
+            animation: shake 0.4s ease-in-out;
+            border-color: red !important;
+            box-shadow: 0 0 10px rgba(255, 0, 0, 0.5) !important;
         }
 
         @keyframes float {
@@ -115,9 +130,15 @@
             transition: transform 0.2s, box-shadow 0.2s;
             font-weight: bold;
             box-shadow: 0 10px 20px rgba(214, 51, 132, 0.4);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-width: 160px;
         }
 
         .btn-main:active { transform: scale(0.95); }
+        .btn-main:disabled { opacity: 0.7; cursor: not-allowed; }
 
         /* --- الموقع الرئيسي --- */
         #main-app {
@@ -146,9 +167,19 @@
             color: var(--secondary);
             font-weight: 600;
             letter-spacing: 1px;
+            min-height: 24px; /* لحجز مساحة للنص المتحرك */
         }
 
-        /* الناف بار السفلي للموبايل / العلوي للديسك توب */
+        /* مؤشر الكتابة */
+        .cursor {
+            display: inline-block;
+            width: 2px;
+            background-color: var(--secondary);
+            animation: blink 1s infinite;
+        }
+        @keyframes blink { 0% { opacity: 0; } 50% { opacity: 1; } 100% { opacity: 0; } }
+
+        /* الناف بار السفلي */
         .nav-container {
             position: fixed;
             bottom: 20px;
@@ -197,13 +228,13 @@
         /* المحتوى */
         .section {
             display: none;
-            animation: fadeIn 0.5s ease-out;
+            animation: fadeIn 0.8s ease-out;
         }
 
         .section.active { display: block; }
 
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
+            from { opacity: 0; transform: translateY(20px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
@@ -331,7 +362,7 @@
             100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
         }
 
-        /* تخصيص زر رفع الصور */
+        /* زر رفع الصور */
         .file-upload-wrapper {
             position: relative;
             width: 100%;
@@ -362,17 +393,19 @@
             <p style="color: #666; margin-bottom: 30px;">أدخلي كلمة السر لقلوبنا</p>
             
             <div class="pass-input-group">
-                <input type="password" id="passwordInput" placeholder="*******">
+                <input type="password" id="passwordInput" placeholder="*******" onkeypress="handleEnter(event)">
             </div>
             
-            <button class="btn-main" onclick="checkPassword()">دخول <i class="fa-solid fa-arrow-left"></i></button>
+            <button class="btn-main" id="loginBtn" onclick="checkPassword()">
+                <span>دخول</span> <i class="fa-solid fa-arrow-left"></i>
+            </button>
         </div>
     </div>
 
     <div id="main-app">
         <header data-aos="fade-down">
             <h1>Our Story</h1>
-            <p>سجل لحظاتنا الحلوة والمرة.. لتبقى للأبد</p>
+            <p id="typewriter-text"></p>
         </header>
 
         <div id="home-section" class="section active">
@@ -485,50 +518,103 @@
         }
         createHearts();
 
-        // --- 2. التحقق من الباسورد ---
-        function checkPassword() {
-            const pass = document.getElementById('passwordInput').value;
-            if (pass === '1522003') {
-                const overlay = document.getElementById('login-overlay');
-                overlay.style.opacity = '0';
-                setTimeout(() => {
-                    overlay.style.display = 'none';
-                    document.getElementById('main-app').style.display = 'block';
-                    document.getElementById('mainNav').style.display = 'flex';
-                    loadMemories();
-                    
-                    const Toast = Swal.mixin({
-                        toast: true, position: 'top-end', showConfirmButton: false, timer: 3000
-                    });
-                    Toast.fire({ icon: 'success', title: 'أهلاً بكِ في عالمنا' });
-                }, 500);
-            } else {
-                Swal.fire({
-                    icon: 'error',
-                    title: 'خطأ',
-                    text: 'كلمة المرور غير صحيحة! حاولي مرة أخرى',
-                    confirmButtonColor: '#d63384'
-                });
+        // --- 2. معالجة زر Enter ---
+        function handleEnter(e) {
+            if(e.key === 'Enter') {
+                checkPassword();
             }
         }
 
-        // --- 3. التنقل بين التبويبات ---
+        // --- 3. التحقق من الباسورد (مطور) ---
+        function checkPassword() {
+            const passInput = document.getElementById('passwordInput');
+            const loginBtn = document.getElementById('loginBtn');
+            const pass = passInput.value;
+
+            // تغيير حالة الزر إلى "تحميل"
+            loginBtn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> جاري التحقق...';
+            loginBtn.disabled = true;
+
+            // محاكاة تأخير بسيط للتحقق (يعطي طابع احترافي)
+            setTimeout(() => {
+                if (pass === '1522003') {
+                    // نجاح الدخول
+                    const overlay = document.getElementById('login-overlay');
+                    overlay.style.opacity = '0';
+                    
+                    // إطلاق قلوب كثيفة احتفالاً
+                    for(let i=0; i<30; i++) createHearts();
+
+                    setTimeout(() => {
+                        overlay.style.display = 'none';
+                        document.getElementById('main-app').style.display = 'block';
+                        document.getElementById('mainNav').style.display = 'flex';
+                        loadMemories();
+                        
+                        // بدء تأثير الكتابة التلقائية
+                        typeWriter("سجل لحظاتنا الحلوة والمرة.. لتبقى للأبد", "typewriter-text");
+
+                        const Toast = Swal.mixin({
+                            toast: true, position: 'top-end', showConfirmButton: false, timer: 3000
+                        });
+                        Toast.fire({ icon: 'success', title: 'نورتي دنيتي يا شيماء' });
+                    }, 800);
+
+                } else {
+                    // فشل الدخول
+                    // إعادة الزر لحالته
+                    loginBtn.innerHTML = '<span>دخول</span> <i class="fa-solid fa-arrow-left"></i>';
+                    loginBtn.disabled = false;
+                    
+                    // تفعيل الاهتزاز
+                    passInput.classList.add('shake-element');
+                    passInput.value = ''; // مسح الباسورد
+                    passInput.focus();
+
+                    // إزالة كلاس الاهتزاز بعد انتهاء الحركة ليمكن تكرارها
+                    setTimeout(() => {
+                        passInput.classList.remove('shake-element');
+                    }, 500);
+
+                    // تنبيه صغير
+                    const Toast = Swal.mixin({
+                        toast: true, position: 'top', showConfirmButton: false, timer: 2000, background: '#f8d7da', color: '#721c24'
+                    });
+                    Toast.fire({ icon: 'error', title: 'الباسورد غلط.. حاولي تاني' });
+                }
+            }, 800); // تأخير 0.8 ثانية
+        }
+
+        // --- 4. دالة الكتابة التلقائية (Typewriter) ---
+        function typeWriter(text, elementId) {
+            let i = 0;
+            const element = document.getElementById(elementId);
+            element.innerHTML = ''; // تفريغ النص
+            const speed = 50; // سرعة الكتابة
+
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                } else {
+                    // إضافة وميض المؤشر في النهاية
+                    element.innerHTML += '<span class="cursor">&nbsp;</span>';
+                }
+            }
+            type();
+        }
+
+        // --- باقي الوظائف (كما هي) ---
         function switchTab(sectionId, element) {
-            // إخفاء كل الأقسام
             document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
-            // إظهار القسم المطلوب
             document.getElementById(sectionId).classList.add('active');
-            
-            // تحديث الأزرار
             document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
             if(element) element.classList.add('active');
-
-            // إعادة تشغيل الحركات للعناصر الجديدة
             setTimeout(() => AOS.refresh(), 100);
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // --- 4. معاينة الصورة ---
         function previewImage(input) {
             if (input.files && input.files[0]) {
                 const reader = new FileReader();
@@ -541,7 +627,6 @@
             }
         }
 
-        // --- 5. نظام التخزين (نفس المنطق لكن محسن) ---
         function getMemories() {
             return JSON.parse(localStorage.getItem('shaimaa_memories_pro') || '[]');
         }
@@ -574,17 +659,13 @@
                     timer: 1500
                 });
 
-                // تنظيف الحقول
                 document.getElementById('memTitle').value = '';
                 document.getElementById('memContent').value = '';
                 document.getElementById('imgPreview').style.display = 'none';
                 document.getElementById('memImage').value = '';
 
                 loadMemories();
-                // الانتقال للقسم المناسب
                 switchTab(type + '-section', null);
-                // تحديث أيقونة الناف بار يدوياً
-                // (يمكن تحسين هذا الجزء برمجياً ولكن للتبسيط)
             };
 
             if (imgInput.files && imgInput.files[0]) {
@@ -598,7 +679,6 @@
 
         function loadMemories() {
             const memories = getMemories();
-            // ترتيب حسب التاريخ الأحدث
             memories.sort((a, b) => new Date(b.date) - new Date(a.date));
 
             const containers = {
@@ -608,7 +688,6 @@
                 'recent': document.getElementById('recent-feed')
             };
 
-            // تفريغ الحاويات
             for (let key in containers) containers[key].innerHTML = '';
 
             if(memories.length === 0) {
@@ -619,7 +698,6 @@
             memories.forEach(mem => {
                 const card = createCard(mem);
                 if (containers[mem.type]) containers[mem.type].innerHTML += card;
-                // إضافة لأحدث الإضافات (أول 5 فقط)
                 if (containers['recent'].children.length < 5) {
                     containers['recent'].innerHTML += card;
                 }
