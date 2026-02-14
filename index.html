@@ -2,512 +2,548 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Al_Shaimaa - قصة حبنا</title>
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>عالم شيماء وإسلام | Our Universe</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;600;900&family=Great+Vibes&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
     <style>
-        /* --- لوحة الألوان الرومانسية الجديدة --- */
+        /* --- المتغيرات والألوان الاحترافية --- */
         :root {
-            --primary-color: #c75b7a; /* أحمر وردي غامق */
-            --secondary-color: #f4d1d9; /* وردي فاتح جداً للخلفيات */
-            --accent-color: #d4af37; /* ذهبي كلاسيكي للعناوين */
-            --text-dark: #5e3a4b; /* لون نص داكن مائل للبنفسجي */
-            --text-light: #8c6a7a; /* لون نص فاتح */
-            --bg-gradient: linear-gradient(135deg, #fff5f7 0%, #f9e1e6 100%); /* تدرج خلفية ناعم */
-            --card-shadow: 0 10px 25px rgba(199, 91, 122, 0.15); /* ظل وردي ناعم */
+            --primary: #d63384; /* لون التوت الغني */
+            --secondary: #6f42c1; /* بنفسجي ملكي */
+            --accent: #ffc107; /* ذهبي */
+            --dark: #2c2c2c;
+            --light: #f8f9fa;
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.5);
+            --shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
         }
 
-        /* --- تنسيقات عامة --- */
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
         body {
-            font-family: 'Tajawal', sans-serif;
+            font-family: 'Cairo', sans-serif;
             margin: 0;
             padding: 0;
-            background: var(--bg-gradient);
-            color: var(--text-dark);
-            overflow-x: hidden;
+            background: linear-gradient(45deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);
+            background-attachment: fixed; /* تثبيت الخلفية */
             min-height: 100vh;
+            color: var(--dark);
+            overflow-x: hidden;
+            padding-bottom: 80px; /* مسافة للبار السفلي في الموبايل */
         }
 
-        /* --- شاشة الدخول (الباسورد) --- */
-        #login-screen {
+        /* --- شاشة الدخول الاحترافية --- */
+        #login-overlay {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background: linear-gradient(135deg, #4a2c3a, #291520);
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(15px);
+            z-index: 9999;
             display: flex;
             justify-content: center;
             align-items: center;
-            flex-direction: column;
-            z-index: 9999;
-            color: #fff;
+            transition: opacity 0.5s ease;
         }
 
-        #login-screen h2 { color: var(--secondary-color); }
-
-        #login-screen input {
-            padding: 15px;
-            font-size: 1.2rem;
-            border-radius: 50px;
-            border: 2px solid var(--primary-color);
+        .login-card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 30px;
             text-align: center;
-            margin-bottom: 20px;
-            width: 80%;
-            max-width: 300px;
-            outline: none;
-            background: rgba(255,255,255,0.9);
-            color: var(--primary-color);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.5);
+            max-width: 90%;
+            width: 400px;
+            animation: float 6s ease-in-out infinite;
         }
 
-        #login-screen button {
-            padding: 12px 50px;
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .login-card h1 {
+            font-family: 'Great Vibes', cursive;
+            color: var(--primary);
+            font-size: 3rem;
+            margin: 0;
+        }
+
+        .pass-input-group {
+            position: relative;
+            margin: 30px 0;
+        }
+
+        .pass-input-group input {
+            width: 100%;
+            padding: 15px 20px;
+            border-radius: 50px;
+            border: 2px solid #ddd;
+            outline: none;
             font-size: 1.2rem;
-            background-color: var(--primary-color);
+            text-align: center;
+            transition: 0.3s;
+            background: #fff;
+            letter-spacing: 5px;
+        }
+
+        .pass-input-group input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 15px rgba(214, 51, 132, 0.3);
+        }
+
+        .btn-main {
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
             color: white;
             border: none;
+            padding: 12px 40px;
             border-radius: 50px;
+            font-size: 1.1rem;
             cursor: pointer;
-            transition: 0.3s;
-            box-shadow: 0 5px 15px rgba(199, 91, 122, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+            font-weight: bold;
+            box-shadow: 0 10px 20px rgba(214, 51, 132, 0.4);
         }
 
-        #login-screen button:hover { background-color: #a8324e; transform: translateY(-3px); }
-        .error-msg { color: #ff6b6b; margin-top: 10px; display: none; }
-
-        /* --- تأثير القلوب المستمر --- */
-        #heart-bg-container {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none; /* حتى لا تعيق الضغط على الروابط */
-            z-index: 0; /* خلف المحتوى */
-            overflow: hidden;
-            display: none;
-        }
-
-        .heart {
-            position: absolute;
-            bottom: -10vh;
-            color: var(--primary-color);
-            opacity: 0.6;
-            animation: floatUp linear forwards;
-        }
-
-        /* تنويع ألوان القلوب */
-        .heart:nth-child(odd) { color: #e63946; }
-        .heart:nth-child(even) { color: #ff9a9e; }
-
-        @keyframes floatUp {
-            0% { transform: translateY(0) scale(0.5) rotate(0deg); opacity: 0.7; }
-            100% { transform: translateY(-110vh) scale(1.2) rotate(360deg); opacity: 0; }
-        }
+        .btn-main:active { transform: scale(0.95); }
 
         /* --- الموقع الرئيسي --- */
-        #main-site {
+        #main-app {
             display: none;
-            position: relative;
-            z-index: 10; /* المحتوى فوق القلوب */
-        }
-
-        /* الناف بار */
-        header {
-            background-color: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            box-shadow: 0 4px 20px rgba(199, 91, 122, 0.1);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            border-bottom: 3px solid var(--secondary-color);
-        }
-
-        nav {
-            display: flex;
-            flex-direction: column; /* تعديل للموبايل ليكون الشعار فوق الأيقونات */
-            align-items: center;
-            padding: 10px 20px;
-            max-width: 1100px;
+            max-width: 1000px;
             margin: 0 auto;
+            padding: 20px;
         }
 
-        .logo {
-            font-size: 1.8rem;
-            font-weight: bold;
-            color: var(--primary-color);
-            margin-bottom: 10px;
-            font-family: 'cursive'; /* خط مزخرف للشعار إن وجد */
-        }
-        
-        /* تصميم الأيقونات المبتكر */
-        .nav-tabs {
-            display: flex;
-            gap: 10px;
-            overflow-x: auto;
-            padding: 10px 5px;
-            width: 100%;
-            justify-content: center;
+        /* الهيدر */
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-top: 20px;
         }
 
-        .nav-tabs button {
-            background: #fff;
-            border: 2px solid var(--secondary-color);
-            border-radius: 20px;
-            font-family: 'Tajawal', sans-serif;
-            font-size: 0.9rem;
-            color: var(--text-light);
-            cursor: pointer;
-            padding: 10px 15px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            transition: all 0.3s ease;
-            min-width: 80px;
-        }
-
-        .nav-tabs button i {
-            font-size: 1.4rem;
+        header h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.5rem;
+            color: var(--primary);
+            text-shadow: 2px 2px 4px rgba(255,255,255,0.8);
             margin-bottom: 5px;
-            color: var(--primary-color);
-            transition: 0.3s;
         }
 
-        .nav-tabs button:hover {
-            background-color: var(--secondary-color);
+        header p {
+            color: var(--secondary);
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        /* الناف بار السفلي للموبايل / العلوي للديسك توب */
+        .nav-container {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 500px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 10px 20px;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border: 1px solid rgba(255,255,255,0.8);
+        }
+
+        .nav-item {
+            color: #aaa;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: 0.3s;
+            position: relative;
+            padding: 10px;
+        }
+
+        .nav-item.active {
+            color: var(--primary);
             transform: translateY(-5px);
         }
 
-        .nav-tabs button.active {
-            background-color: var(--primary-color);
-            color: #fff;
-            border-color: var(--primary-color);
-            box-shadow: 0 5px 15px rgba(199, 91, 122, 0.3);
+        .nav-item.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 5px;
+            height: 5px;
+            background: var(--primary);
+            border-radius: 50%;
         }
-        .nav-tabs button.active i { color: #fff; }
 
-
-        /* محتوى الصفحات */
-        .content-section {
+        /* المحتوى */
+        .section {
             display: none;
-            padding: 30px 20px;
-            max-width: 900px;
-            margin: 0 auto;
-            animation: fadeInUp 0.6s ease-out;
+            animation: fadeIn 0.5s ease-out;
         }
 
-        .content-section.active-section { display: block; }
+        .section.active { display: block; }
 
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(20px); }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
         }
 
-        h2 { color: var(--primary-color); text-align: center; margin-bottom: 30px; font-weight: bold; }
-
-        /* الهيرو للصفحة الرئيسية */
-        .hero-banner {
-            text-align: center;
-            padding: 60px 20px;
-            background: rgba(255,255,255,0.8);
-            margin-bottom: 30px;
-            border-radius: 30px;
-            box-shadow: var(--card-shadow);
-            border: 2px solid var(--secondary-color);
-        }
-        .hero-banner h1 { color: var(--primary-color); margin-bottom: 15px; font-size: 2.5rem; }
-        .hero-banner p { color: var(--text-light); font-size: 1.2rem; }
-
-        /* نموذج إضافة ذكرى */
-        .form-container {
-            background: #fff;
-            padding: 30px;
-            border-radius: 25px;
-            box-shadow: var(--card-shadow);
-            max-width: 600px;
-            margin: 0 auto;
-            border: 3px solid var(--secondary-color);
-        }
-
-        .form-group { margin-bottom: 20px; text-align: right; }
-        .form-group label { display: block; margin-bottom: 8px; font-weight: bold; color: var(--primary-color); }
-        .form-group input, .form-group textarea, .form-group select {
-            width: 100%;
-            padding: 12px;
-            border: 2px solid var(--secondary-color);
-            border-radius: 15px;
-            font-family: 'Tajawal';
-            box-sizing: border-box;
-            transition: 0.3s;
-            background: #fffbfc;
-        }
-        .form-group input:focus, .form-group textarea:focus {
-            border-color: var(--primary-color);
-            outline: none;
-            box-shadow: 0 0 10px var(--secondary-color);
-        }
-
-        .submit-btn {
-            background-color: var(--primary-color);
-            color: white;
-            width: 100%;
-            padding: 15px;
-            border: none;
-            border-radius: 50px;
-            font-size: 1.2rem;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.3s;
-            box-shadow: 0 5px 15px rgba(199, 91, 122, 0.3);
-        }
-        .submit-btn:hover { background-color: #a8324e; transform: scale(1.02); }
-
-        /* بطاقات العرض */
+        /* بطاقات الذكريات */
         .memory-card {
-            background: #fff;
+            background: var(--glass-bg);
+            backdrop-filter: blur(5px);
             border-radius: 20px;
             padding: 25px;
             margin-bottom: 25px;
-            box-shadow: var(--card-shadow);
-            border-right: 6px solid var(--primary-color);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow);
             position: relative;
+            overflow: hidden;
             transition: transform 0.3s;
-            border: 1px solid var(--secondary-color);
         }
+
         .memory-card:hover { transform: translateY(-5px); }
 
-        .memory-date {
-            font-size: 0.9rem;
-            color: var(--accent-color);
-            margin-bottom: 10px;
-            display: block;
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            border-bottom: 2px dashed rgba(0,0,0,0.1);
+            padding-bottom: 10px;
+        }
+
+        .date-badge {
+            background: var(--secondary);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
             font-weight: bold;
         }
 
-        .memory-title {
-            font-size: 1.4rem;
-            color: var(--text-dark);
-            margin: 0 0 15px 0;
+        .card-title {
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.3rem;
+            margin: 0;
         }
 
-        .memory-content {
-            font-size: 1.05rem;
-            color: var(--text-light);
+        .card-body {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #444;
             white-space: pre-wrap;
-            line-height: 1.7;
         }
 
-        .memory-img {
-            max-width: 100%;
+        .card-img {
+            width: 100%;
             border-radius: 15px;
-            margin-top: 20px;
-            display: block;
+            margin-top: 15px;
             box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            cursor: pointer;
         }
+        
+        .card-img:hover { transform: scale(1.02); }
 
         .delete-btn {
             position: absolute;
-            left: 20px;
             top: 20px;
-            background: #fff;
+            left: 20px;
             color: #ff6b6b;
-            border: 2px solid #ff6b6b;
-            border-radius: 50px;
-            padding: 5px 15px;
-            font-size: 0.8rem;
+            background: rgba(255,255,255,0.8);
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+        }
+        
+        .delete-btn:hover { background: #ff6b6b; color: white; }
+
+        /* نموذج الإضافة */
+        .form-glass {
+            background: white;
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: var(--shadow);
+        }
+
+        .input-group { margin-bottom: 20px; text-align: right; }
+        .input-group label { display: block; margin-bottom: 8px; font-weight: bold; color: var(--secondary); }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #eee;
+            border-radius: 12px;
+            font-family: 'Cairo';
+            transition: 0.3s;
+        }
+        
+        .form-control:focus { border-color: var(--primary); outline: none; }
+
+        /* القلوب الخلفية */
+        .bg-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .heart-particle {
+            position: absolute;
+            color: rgba(214, 51, 132, 0.4);
+            animation: rise linear infinite;
+        }
+
+        @keyframes rise {
+            0% { transform: translateY(110vh) scale(0.5); opacity: 0; }
+            50% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+        }
+
+        /* تخصيص زر رفع الصور */
+        .file-upload-wrapper {
+            position: relative;
+            width: 100%;
+            height: 50px;
+            border: 2px dashed var(--primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
             cursor: pointer;
             transition: 0.3s;
         }
-        .delete-btn:hover { background: #ff6b6b; color: #fff; }
+        
+        .file-upload-wrapper:hover { background: rgba(214, 51, 132, 0.05); }
+        .file-upload-wrapper input { opacity: 0; position: absolute; width: 100%; height: 100%; cursor: pointer; }
 
-        /* تججاوب للموبايل */
-        @media (min-width: 768px) {
-            nav { flex-direction: row; justify-content: space-between; }
-            .logo { margin-bottom: 0; }
-            .nav-tabs { width: auto; justify-content: flex-end; }
-        }
     </style>
 </head>
 <body>
 
-    <div id="login-screen">
-        <i class="fa-solid fa-heart-lock" style="font-size: 4rem; color: var(--secondary-color); margin-bottom: 20px;"></i>
-        <h2>بوابة عالمنا الخاص</h2>
-        <input type="password" id="passwordInput" placeholder="الرقم السري لقلوبنا">
-        <button onclick="checkPassword()">افتحي يا سمسم</button>
-        <p class="error-msg" id="errorMsg">كلمة المرور خاطئة!</p>
+    <div class="bg-hearts" id="heartsContainer"></div>
+
+    <div id="login-overlay">
+        <div class="login-card">
+            <i class="fa-solid fa-heart-pulse fa-3x" style="color: var(--primary); margin-bottom: 20px;"></i>
+            <h1>Al_Shaimaa</h1>
+            <p style="color: #666; margin-bottom: 30px;">أدخلي كلمة السر لقلوبنا</p>
+            
+            <div class="pass-input-group">
+                <input type="password" id="passwordInput" placeholder="*******">
+            </div>
+            
+            <button class="btn-main" onclick="checkPassword()">دخول <i class="fa-solid fa-arrow-left"></i></button>
+        </div>
     </div>
 
-    <div id="heart-bg-container"></div>
-
-    <div id="main-site">
-        <header>
-            <nav>
-                <div class="logo">Al_Shaimaa <i class="fa-solid fa-heart"></i></div>
-                <div class="nav-tabs">
-                    <button class="active" onclick="showSection('home')">
-                        <i class="fa-solid fa-house-heart"></i>
-                        <span>الرئيسية</span>
-                    </button>
-                    <button onclick="showSection('add-memory')">
-                        <i class="fa-solid fa-feather-pointed"></i>
-                        <span>تدوين ذكرى</span>
-                    </button>
-                    <button onclick="showSection('photos')">
-                        <i class="fa-solid fa-camera-retro"></i>
-                        <span>ألبوم الصور</span>
-                    </button>
-                    <button onclick="showSection('situations')">
-                        <i class="fa-solid fa-comments-heart"></i>
-                        <span>مواقف</span>
-                    </button>
-                    <button onclick="showSection('hardships')">
-                        <i class="fa-solid fa-shield-heart"></i>
-                        <span>تحدياتنا</span>
-                    </button>
-                </div>
-            </nav>
+    <div id="main-app">
+        <header data-aos="fade-down">
+            <h1>Our Story</h1>
+            <p>سجل لحظاتنا الحلوة والمرة.. لتبقى للأبد</p>
         </header>
 
-        <section id="home" class="content-section active-section">
-            <div class="hero-banner">
-                <h1>أهلاً بكِ في منزل قلوبنا</h1>
-                <p>كل نبضة هنا تحكي قصة.. وكل صورة تخفي ألف شعور.</p>
-                <p style="color: var(--primary-color); font-weight: bold; margin-top: 20px;">
-                    <i class="fa-solid fa-infinity"></i> Forever starts here
-                </p>
+        <div id="home-section" class="section active">
+            <div style="text-align: center; margin-bottom: 40px;" data-aos="zoom-in">
+                <div class="memory-card" style="background: linear-gradient(135deg, #fff 0%, #fff0f5 100%); text-align: center;">
+                    <i class="fa-solid fa-infinity fa-3x" style="color: var(--accent); margin-bottom: 15px;"></i>
+                    <h2 style="color: var(--primary);">مرحباً يا شيماء</h2>
+                    <p>هنا نحفظ كل ضحكة، كل دمعة، وكل ذكرى جمعتنا.</p>
+                </div>
             </div>
-            <h3 style="text-align: center; color: var(--accent-color);">آخر قطرات الحب المضافة</h3>
+            
+            <h3 style="text-align: right; color: var(--secondary); border-bottom: 2px solid var(--secondary); display: inline-block; padding-bottom: 5px;">أحدث الإضافات</h3>
             <div id="recent-feed"></div>
-        </section>
+        </div>
 
-        <section id="add-memory" class="content-section">
-            <h2><i class="fa-solid fa-pen-fancy"></i> سجلي لحظة خلود</h2>
-            <div class="form-container">
-                <div class="form-group">
+        <div id="add-section" class="section">
+            <div class="form-glass" data-aos="flip-left">
+                <h2 style="text-align: center; color: var(--primary); margin-bottom: 30px;">إضافة ذكرى جديدة</h2>
+                
+                <div class="input-group">
                     <label>عنوان اللحظة</label>
-                    <input type="text" id="memTitle" placeholder="اسم الدلع لهذه الذكرى...">
+                    <input type="text" id="memTitle" class="form-control" placeholder="مثلاً: أول مرة نتقابل...">
                 </div>
-                <div class="form-group">
-                    <label>تاريخ الحدوث</label>
-                    <input type="date" id="memDate">
+
+                <div class="input-group">
+                    <label>التاريخ</label>
+                    <input type="date" id="memDate" class="form-control">
                 </div>
-                <div class="form-group">
-                    <label>أين نحفظها؟</label>
-                    <select id="memType">
-                        <option value="photos">ألبوم الصور والفيديو</option>
-                        <option value="situations">ركن المواقف والحكايات</option>
-                        <option value="hardships">جدار التحديات والقوة</option>
+
+                <div class="input-group">
+                    <label>القسم</label>
+                    <select id="memType" class="form-control">
+                        <option value="photos">ألبوم الصور</option>
+                        <option value="situations">مواقف وحكايات</option>
+                        <option value="hardships">تحديات وقوة</option>
                     </select>
                 </div>
-                <div class="form-group">
-                    <label>احكي التفاصيل...</label>
-                    <textarea id="memContent" rows="6" placeholder="اكتبي كل ما في قلبك هنا..."></textarea>
+
+                <div class="input-group">
+                    <label>تفاصيل الذكرى</label>
+                    <textarea id="memContent" class="form-control" rows="5" placeholder="اكتبي كل تفصيلة صغيرة..."></textarea>
                 </div>
-                <div class="form-group">
-                    <label>صورة (إن وجدت) <i class="fa-solid fa-image"></i></label>
-                    <input type="file" id="memImage" accept="image/*">
+
+                <div class="input-group">
+                    <label>صورة (اختياري)</label>
+                    <div class="file-upload-wrapper">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>&nbsp; اضغطي هنا لاختيار صورة
+                        <input type="file" id="memImage" accept="image/*" onchange="previewImage(this)">
+                    </div>
+                    <img id="imgPreview" style="max-width: 100%; display: none; margin-top: 10px; border-radius: 10px;">
                 </div>
-                <button class="submit-btn" onclick="saveMemory()">حفظ في قلوبنا <i class="fa-solid fa-heart"></i></button>
+
+                <button class="btn-main" style="width: 100%;" onclick="saveMemory()">حفظ في القلب <i class="fa-solid fa-heart"></i></button>
             </div>
-        </section>
+        </div>
 
-        <section id="photos" class="content-section">
-            <h2>ألبوم ذكرياتنا المصور</h2>
+        <div id="photos-section" class="section">
+            <h2 style="text-align: center; margin-bottom: 30px;">ألبوم صورنا</h2>
             <div id="photos-container"></div>
-        </section>
+        </div>
 
-        <section id="situations" class="content-section">
-            <h2>مواقف حفرت في الذاكرة</h2>
+        <div id="situations-section" class="section">
+            <h2 style="text-align: center; margin-bottom: 30px;">مواقف لا تنسى</h2>
             <div id="situations-container"></div>
-        </section>
+        </div>
 
-        <section id="hardships" class="content-section">
-            <h2>تحديات جعلتنا أقوى</h2>
+        <div id="hardships-section" class="section">
+            <h2 style="text-align: center; margin-bottom: 30px;">تحديات جعلتنا أقوى</h2>
             <div id="hardships-container"></div>
-        </section>
-
+        </div>
     </div>
 
+    <nav class="nav-container" id="mainNav" style="display: none;">
+        <div class="nav-item active" onclick="switchTab('home-section', this)">
+            <i class="fa-solid fa-house"></i>
+        </div>
+        <div class="nav-item" onclick="switchTab('photos-section', this)">
+            <i class="fa-regular fa-images"></i>
+        </div>
+        <div class="nav-item" style="background: var(--primary); color: white; border-radius: 50%; width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; transform: translateY(-20px); box-shadow: 0 5px 15px rgba(214, 51, 132, 0.5);" onclick="switchTab('add-section', this)">
+            <i class="fa-solid fa-plus"></i>
+        </div>
+        <div class="nav-item" onclick="switchTab('situations-section', this)">
+            <i class="fa-solid fa-comment-dots"></i>
+        </div>
+        <div class="nav-item" onclick="switchTab('hardships-section', this)">
+            <i class="fa-solid fa-shield-heart"></i>
+        </div>
+    </nav>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
     <script>
-        // --- 1. كود الباسورد والقلوب المستمرة ---
+        // تهيئة الحركات
+        AOS.init({ duration: 800, once: true });
+
+        // --- 1. إنشاء القلوب المتحركة ---
+        function createHearts() {
+            const container = document.getElementById('heartsContainer');
+            for(let i=0; i<20; i++) {
+                const heart = document.createElement('i');
+                heart.className = 'fa-solid fa-heart heart-particle';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                heart.style.animationDelay = Math.random() * 5 + 's';
+                container.appendChild(heart);
+            }
+        }
+        createHearts();
+
+        // --- 2. التحقق من الباسورد ---
         function checkPassword() {
             const pass = document.getElementById('passwordInput').value;
             if (pass === '1522003') {
-                document.getElementById('errorMsg').style.display = 'none';
-                // إخفاء شاشة الدخول
-                document.getElementById('login-screen').style.opacity = '0';
+                const overlay = document.getElementById('login-overlay');
+                overlay.style.opacity = '0';
                 setTimeout(() => {
-                    document.getElementById('login-screen').style.display = 'none';
-                    // إظهار الموقع وتشغيل القلوب الخلفية
-                    document.getElementById('main-site').style.display = 'block';
-                    startContinuousHearts();
+                    overlay.style.display = 'none';
+                    document.getElementById('main-app').style.display = 'block';
+                    document.getElementById('mainNav').style.display = 'flex';
                     loadMemories();
-                }, 5000); // انتظار 5 ثواني قبل إظهار الموقع (لإعطاء وقت للقلوب الأولى)
-                
-                 // تشغيل دفعة أولى كثيفة من القلوب عند الدخول
-                 startContinuousHearts(true); 
-
+                    
+                    const Toast = Swal.mixin({
+                        toast: true, position: 'top-end', showConfirmButton: false, timer: 3000
+                    });
+                    Toast.fire({ icon: 'success', title: 'أهلاً بكِ في عالمنا' });
+                }, 500);
             } else {
-                document.getElementById('errorMsg').style.display = 'block';
-                document.getElementById('passwordInput').style.borderColor = 'red';
+                Swal.fire({
+                    icon: 'error',
+                    title: 'خطأ',
+                    text: 'كلمة المرور غير صحيحة! حاولي مرة أخرى',
+                    confirmButtonColor: '#d63384'
+                });
             }
         }
 
-        function startContinuousHearts(isInitialBurst = false) {
-            const container = document.getElementById('heart-bg-container');
-            container.style.display = 'block';
+        // --- 3. التنقل بين التبويبات ---
+        function switchTab(sectionId, element) {
+            // إخفاء كل الأقسام
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            // إظهار القسم المطلوب
+            document.getElementById(sectionId).classList.add('active');
             
-            let intervalTime = isInitialBurst ? 100 : 400; // سرعة القلوب (سريع في البداية ثم أبطأ)
+            // تحديث الأزرار
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            if(element) element.classList.add('active');
 
-            setInterval(() => {
-                const heart = document.createElement('div');
-                // استخدام أيقونة قلب من Font Awesome
-                heart.innerHTML = '<i class="fa-solid fa-heart"></i>';
-                heart.classList.add('heart');
-                
-                // خصائص عشوائية للقلب
-                const size = Math.random() * 20 + 15 + 'px';
-                heart.style.fontSize = size;
-                heart.style.left = Math.random() * 100 + "vw";
-                heart.style.animationDuration = Math.random() * 5 + 5 + "s"; // بين 5 و 10 ثواني للصعود
-                
-                container.appendChild(heart);
-                
-                // مسح القلب بعد انتهاء الانيميشن
-                setTimeout(() => { heart.remove(); }, 10000);
-            }, intervalTime);
+            // إعادة تشغيل الحركات للعناصر الجديدة
+            setTimeout(() => AOS.refresh(), 100);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
 
-            if(isInitialBurst) {
-                // بعد 5 ثواني، ابدأ المعدل الطبيعي البطيء للقلوب
-                 setTimeout(() => { startContinuousHearts(false); }, 5000);
+        // --- 4. معاينة الصورة ---
+        function previewImage(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = document.getElementById('imgPreview');
+                    img.src = e.target.result;
+                    img.style.display = 'block';
+                };
+                reader.readAsDataURL(input.files[0]);
             }
         }
 
-        // --- 2. كود التنقل بين الصفحات ---
-        function showSection(sectionId) {
-            document.querySelectorAll('.content-section').forEach(sec => {
-                sec.classList.remove('active-section');
-            });
-            document.getElementById(sectionId).classList.add('active-section');
-
-            // تحديث الزر النشط في الناف بار
-            document.querySelectorAll('.nav-tabs button').forEach(btn => {
-                btn.classList.remove('active');
-            });
-            // البحث عن الزر الذي تم ضغطه (قد يكون الضغط على الأيقونة أو النص داخله)
-            let targetBtn = event.target;
-            if (targetBtn.tagName !== 'BUTTON') targetBtn = targetBtn.closest('button');
-            targetBtn.classList.add('active');
-            
-            window.scrollTo({ top: 0, behavior: 'smooth' }); // الصعود للأعلى عند تغيير الصفحة
-        }
-
-        // --- 3. نظام حفظ واسترجاع الذكريات (نفس الكود السابق) ---
-        function getStoredMemories() {
-            const stored = localStorage.getItem('shaimaa_romance_memories');
-            return stored ? JSON.parse(stored) : [];
+        // --- 5. نظام التخزين (نفس المنطق لكن محسن) ---
+        function getMemories() {
+            return JSON.parse(localStorage.getItem('shaimaa_memories_pro') || '[]');
         }
 
         function saveMemory() {
@@ -518,47 +554,53 @@
             const imgInput = document.getElementById('memImage');
 
             if(!title || !date || !content) {
-                alert("من فضلك، املئي العنوان، التاريخ، والتفاصيل على الأقل ❤️");
+                Swal.fire({ icon: 'warning', title: 'تنبيه', text: 'من فضلك املئي البيانات الأساسية' });
                 return;
             }
 
-            let imgData = "";
+            const processSave = (imgData) => {
+                const memories = getMemories();
+                memories.push({
+                    id: Date.now(),
+                    title, date, type, content,
+                    image: imgData
+                });
+                localStorage.setItem('shaimaa_memories_pro', JSON.stringify(memories));
+                
+                Swal.fire({
+                    icon: 'success',
+                    title: 'تم الحفظ بنجاح',
+                    showConfirmButton: false,
+                    timer: 1500
+                });
+
+                // تنظيف الحقول
+                document.getElementById('memTitle').value = '';
+                document.getElementById('memContent').value = '';
+                document.getElementById('imgPreview').style.display = 'none';
+                document.getElementById('memImage').value = '';
+
+                loadMemories();
+                // الانتقال للقسم المناسب
+                switchTab(type + '-section', null);
+                // تحديث أيقونة الناف بار يدوياً
+                // (يمكن تحسين هذا الجزء برمجياً ولكن للتبسيط)
+            };
+
             if (imgInput.files && imgInput.files[0]) {
                 const reader = new FileReader();
-                reader.onload = function(e) {
-                    imgData = e.target.result;
-                    storeData(title, date, type, content, imgData);
-                };
+                reader.onload = (e) => processSave(e.target.result);
                 reader.readAsDataURL(imgInput.files[0]);
             } else {
-                storeData(title, date, type, content, null);
+                processSave(null);
             }
         }
 
-        function storeData(title, date, type, content, imgData) {
-            const memories = getStoredMemories();
-            const newMemory = {
-                id: Date.now(),
-                title: title,
-                date: date,
-                type: type,
-                content: content,
-                image: imgData
-            };
-            memories.push(newMemory);
-            localStorage.setItem('shaimaa_romance_memories', JSON.stringify(memories));
-            
-            alert("تم حفظ اللحظة في القلوب بنجاح 💖");
-            document.getElementById('memTitle').value = '';
-            document.getElementById('memContent').value = '';
-            document.getElementById('memImage').value = '';
-            
-            loadMemories();
-            showSection(type);
-        }
-
         function loadMemories() {
-            const memories = getStoredMemories();
+            const memories = getMemories();
+            // ترتيب حسب التاريخ الأحدث
+            memories.sort((a, b) => new Date(b.date) - new Date(a.date));
+
             const containers = {
                 'photos': document.getElementById('photos-container'),
                 'situations': document.getElementById('situations-container'),
@@ -566,45 +608,67 @@
                 'recent': document.getElementById('recent-feed')
             };
 
+            // تفريغ الحاويات
             for (let key in containers) containers[key].innerHTML = '';
 
-            memories.sort((a, b) => new Date(b.date) - new Date(a.date));
+            if(memories.length === 0) {
+                containers['recent'].innerHTML = '<p style="text-align:center; color:#888;">لا توجد ذكريات بعد.. ابدأي بالكتابة ❤️</p>';
+                return;
+            }
 
             memories.forEach(mem => {
-                const cardHTML = createCardHTML(mem);
-                if (containers[mem.type]) containers[mem.type].innerHTML += cardHTML;
-                containers['recent'].innerHTML += cardHTML;
+                const card = createCard(mem);
+                if (containers[mem.type]) containers[mem.type].innerHTML += card;
+                // إضافة لأحدث الإضافات (أول 5 فقط)
+                if (containers['recent'].children.length < 5) {
+                    containers['recent'].innerHTML += card;
+                }
             });
-
-            if (memories.length === 0) {
-                containers['recent'].innerHTML = '<p style="text-align:center; color:var(--text-light); padding: 20px;">لا توجد ذكريات مدونة بعد.. كونا أول من يكتب التاريخ هنا ✨</p>';
-            }
         }
 
-        function createCardHTML(mem) {
-            let imgHTML = mem.image ? `<img src="${mem.image}" class="memory-img" alt="Memory Image">` : '';
-            // تنسيق التاريخ بشكل أجمل
-            const dateObj = new Date(mem.date);
-            const formattedDate = dateObj.toLocaleDateString('ar-EG', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
-
+        function createCard(mem) {
+            const imgHTML = mem.image ? `<img src="${mem.image}" class="card-img" onclick="viewImage(this.src)">` : '';
             return `
-                <div class="memory-card">
-                    <button class="delete-btn" onclick="deleteMemory(${mem.id})"><i class="fa-solid fa-trash"></i> حذف</button>
-                    <span class="memory-date"><i class="fa-regular fa-calendar-heart"></i> ${formattedDate}</span>
-                    <h3 class="memory-title">${mem.title}</h3>
-                    <p class="memory-content">${mem.content}</p>
+                <div class="memory-card" data-aos="fade-up">
+                    <button class="delete-btn" onclick="deleteMem(${mem.id})"><i class="fa-solid fa-trash"></i></button>
+                    <div class="card-header">
+                        <span class="card-title">${mem.title}</span>
+                        <span class="date-badge">${mem.date}</span>
+                    </div>
+                    <div class="card-body">${mem.content}</div>
                     ${imgHTML}
                 </div>
             `;
         }
 
-        function deleteMemory(id) {
-            if(confirm('هل أنتِ متأكدة من حذف هذه الذكرى الغالية؟ 🥺')) {
-                let memories = getStoredMemories();
-                memories = memories.filter(m => m.id !== id);
-                localStorage.setItem('shaimaa_romance_memories', JSON.stringify(memories));
-                loadMemories();
-            }
+        function deleteMem(id) {
+            Swal.fire({
+                title: 'هل أنت متأكدة؟',
+                text: "لن يمكن استرجاع هذه الذكرى!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d63384',
+                cancelButtonColor: '#6c757d',
+                confirmButtonText: 'نعم، حذفيها',
+                cancelButtonText: 'إلغاء'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    let memories = getMemories();
+                    memories = memories.filter(m => m.id !== id);
+                    localStorage.setItem('shaimaa_memories_pro', JSON.stringify(memories));
+                    loadMemories();
+                    Swal.fire('تم الحذف!', '', 'success');
+                }
+            })
+        }
+
+        function viewImage(src) {
+            Swal.fire({
+                imageUrl: src,
+                imageAlt: 'Memory Image',
+                showConfirmButton: false,
+                background: 'rgba(255,255,255,0.9)'
+            });
         }
     </script>
 </body>
